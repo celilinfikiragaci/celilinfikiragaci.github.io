@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fikir Ağacı · Celil Yıldırım</title>
+<meta name="description" content="Fikir Ağacı: Celil Yıldırım'ın alıntıları, köken notları ve yazıları." />
+<meta name="theme-color" content="#050608" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Fikir Ağacı · Celil Yıldırım" />
+<meta property="og:description" content="Olguların bana nasıl etki ettiği ve bunları nasıl içselleştirdiğim." />
+<meta property="og:url" content="https://celilinfikiragaci.github.io/" />
+<meta property="og:image" content="https://celilinfikiragaci.github.io/assets/og.jpg?v=2" />
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=2" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;1,400&family=Cinzel:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Syne:wght@700;800&display=swap&subset=latin,latin-ext" rel="stylesheet" />
+<link rel="preload" as="image" href="assets/scenes/01-lebowski.jpg?v=5" />
+<style>
+  :root {
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    --body-serif: "Newsreader", Georgia, serif;
+    --fraunces: "Fraunces", Georgia, serif;
+    --arabic: "Amiri", Georgia, serif;
+
+    --bg: #050608;
+    --ink: #f5f5f7;
+    --ink-2: rgba(245, 245, 247, 0.72);
+    --ink-3: rgba(245, 245, 247, 0.44);
+
+    /* Dynamically driven by the active piece's soul */
+    --accent: #f0c24b;
+    --accent-soft: rgba(240, 194, 75, 0.14);
+    --accent-border: rgba(240, 194, 75, 0.40);
+    --accent-glow: rgba(240, 194, 75, 0.34);
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-velvet: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --pad-x: clamp(48px, 5.6vw, 92px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  button:focus-visible, a:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 4px; }
+
+  /* ======================= STAGE ROOT ======================= */
+  .app {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    overflow: hidden; isolation: isolate;
+    background: var(--bg);
+  }
+  .app::after {
+    content: ""; position: absolute; inset: 0; z-index: 50; pointer-events: none;
+    opacity: 0.024; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* MacBook-grade ultra-subtle reactive cursor sheen */
+  .cursor-aura {
+    position: fixed; inset: 0; z-index: 5; pointer-events: none;
+    background: radial-gradient(540px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 72%);
+    opacity: 0.24;
+    mix-blend-mode: screen;
+    transition: opacity 0.7s ease;
+  }
+  .app.intro-open .cursor-aura,
+  .app.manifesto-open .cursor-aura,
+  .app.monograph-open .cursor-aura { opacity: 0.06; }
+
+  /* ======================= FULL-SCREEN CINEMA STAGE ======================= */
+  .stage {
+    position: absolute; inset: 0; z-index: 1;
+    overflow: hidden; background: var(--bg);
+    transition: transform 0.82s var(--ease-velvet), opacity 0.68s var(--ease);
+    will-change: transform, opacity;
+  }
+  .app.monograph-open .stage {
+    transform: scale(0.965);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .slides {
+    position: absolute; inset: 0;
+    will-change: transform;
+  }
+  .slide {
+    position: absolute; inset: -2.2%;
+    opacity: 0;
+    transform: scale(1.032);
+    transition: opacity 1.15s var(--ease-velvet), transform 1.35s var(--ease-velvet);
+    will-change: opacity, transform;
+    overflow: hidden;
+  }
+  .slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .app.intro-open .slide.is-active,
+  .app.manifesto-open .slide.is-active { opacity: 0.14; }
+
+  @keyframes cinemaDrift {
+    0%   { transform: scale(1.00) translate3d(0, 0, 0); }
+    100% { transform: scale(1.04) translate3d(-0.4%, -0.25%, 0); }
+  }
+
+  .slide-media {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transform: scale(1.01);
+  }
+  .slide.is-active .slide-media.is-still {
+    animation: cinemaDrift 28s ease-in-out infinite alternate;
+  }
+
+  .slide-video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    opacity: 0;
+    transition: opacity 0.85s var(--ease);
+  }
+  .slide-video.is-ready { opacity: 1; }
+
+  /* Portrait-Right (Atatürk) */
+  .slide-amb {
+    position: absolute; inset: -8%;
+    width: 116%; height: 116%;
+    object-fit: cover;
+    filter: blur(56px) saturate(1.15) brightness(0.36);
+    transform: scale(1.12);
+  }
+  .slide-portrait {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: min(56vw, 790px); height: 100%;
+    object-fit: cover; object-position: 50% 18%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 14%, #000 32%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 14%, #000 32%, #000 100%);
+  }
+  .slide.is-active .slide-portrait { animation: cinemaDrift 28s ease-in-out infinite alternate; }
+
+  /* Cinema-Band (Topuria 4-panel diptych) */
+  .slide-band {
+    position: absolute; left: 0; right: 0; top: 5%;
+    width: 100%; height: 68%;
+    object-fit: contain; object-position: center center;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 84%, transparent 100%);
+  }
+
+  /* Cartoon-Right (Uykusuz Cilt 04 — uncropped razor-sharp gallery frame on right) */
+  .slide-cartoon-amb {
+    position: absolute; inset: -10%;
+    width: 120%; height: 120%;
+    object-fit: cover;
+    filter: blur(68px) saturate(1.15) brightness(0.24);
+    transform: scale(1.14);
+  }
+  .slide-cartoon {
+    position: absolute;
+    right: clamp(54px, 6.2vw, 118px);
+    top: 50%;
+    transform: translate3d(0, -50%, 0);
+    height: min(78vh, 690px);
+    max-width: 44vw;
+    width: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow:
+      0 34px 90px -18px rgba(0, 0, 0, 0.88),
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 0 56px -18px var(--accent-glow);
+    display: block;
+  }
+  .mono-hero .slide-cartoon {
+    height: 82%;
+    max-width: 34vw;
+    right: clamp(36px, 5vw, 92px);
+    top: 54%;
+    border-radius: 10px;
+  }
+
+  /* Adaptive cinema scrim */
+  .scrim {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background:
+      linear-gradient(180deg,
+        rgba(5, 6, 8, 0.50) 0%,
+        rgba(5, 6, 8, 0.00) 20%,
+        rgba(5, 6, 8, 0.00) 48%,
+        rgba(5, 6, 8, 0.62) 76%,
+        rgba(5, 6, 8, 0.94) 100%),
+      radial-gradient(62% 62% at 15% 86%, rgba(5, 6, 8, 0.88) 0%, rgba(5, 6, 8, 0.44) 50%, transparent 100%);
+    transition: background 0.85s ease;
+  }
+  .app.fit-cartoon .scrim {
+    background:
+      linear-gradient(90deg,
+        rgba(5, 10, 14, 0.86) 0%,
+        rgba(5, 10, 14, 0.58) 38%,
+        rgba(5, 10, 14, 0.08) 62%,
+        rgba(5, 10, 14, 0.16) 100%),
+      linear-gradient(180deg,
+        rgba(5, 6, 8, 0.44) 0%,
+        rgba(5, 6, 8, 0.00) 24%,
+        rgba(5, 6, 8, 0.00) 76%,
+        rgba(5, 6, 8, 0.72) 100%);
+  }
+  .app.tab-writings .scrim {
+    background:
+      linear-gradient(92deg,
+        rgba(5, 6, 8, 0.90) 0%,
+        rgba(5, 6, 8, 0.66) 38%,
+        rgba(5, 6, 8, 0.14) 70%,
+        rgba(5, 6, 8, 0.42) 100%),
+      radial-gradient(56% 68% at 72% 48%, var(--accent-soft) 0%, transparent 74%);
+  }
+
+  /* Living particles canvas: ONLY rendered on Yazılar (Eredin embers & Nighthawks dust) */
+  #particles {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 3; pointer-events: none; mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.75s ease;
+  }
+  .app.in.tab-writings:not(.monograph-open) #particles { opacity: 0.84; }
+
+  /* ======================= PREMIUM TOP BAR (VISIONOS SEGMENTED PILL + SOCIAL GLASS ICONS) ======================= */
+  .topbar {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 32px var(--pad-x) 0;
+    opacity: 0; transform: translate3d(0, -6px, 0); pointer-events: none;
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  }
+  .app.in:not(.monograph-open) .topbar {
+    opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto;
+  }
+
+  /* Modern 2026 Zero-Bevel Flat-Matte Navigation Tabs (zero 2016 Aqua gloss/capsule!) */
+  .tabs {
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .tab {
+    position: relative;
+    height: 34px; padding: 0 15px;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 13.5px; font-weight: 450; letter-spacing: -0.01em;
+    color: rgba(245, 245, 247, 0.44);
+    background: transparent;
+    border: 1px solid transparent;
+    transition:
+      color 0.28s var(--ease),
+      background 0.28s var(--ease),
+      border-color 0.28s var(--ease);
+  }
+  .tab:hover {
+    color: rgba(245, 245, 247, 0.86);
+    background: rgba(255, 255, 255, 0.045);
+  }
+  .tab.is-active {
+    color: #ffffff; font-weight: 500;
+    background: rgba(255, 255, 255, 0.085);
+    border-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  /* Right utility triad: Letterboxd · 1000Kitap · Sound (flat modern matte circles, zero gloss bevel) */
+  .top-tools {
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .glass-icon-btn {
+    position: relative;
+    width: 34px; height: 34px; border-radius: 50%;
+    display: inline-grid; place-items: center;
+    color: rgba(245, 245, 247, 0.82);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition:
+      color 0.26s ease,
+      border-color 0.26s ease,
+      background 0.26s ease,
+      transform 0.24s var(--ease-spring);
+  }
+  .glass-icon-btn:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.10);
+    transform: translateY(-1px);
+  }
+  .glass-icon-btn:active { transform: scale(0.95); }
+
+  /* Whisper-quiet hover tooltip */
+  .glass-icon-btn::after {
+    content: attr(data-tip);
+    position: absolute; top: calc(100% + 10px); left: 50%;
+    transform: translate3d(-50%, -4px, 0);
+    padding: 5px 10px; border-radius: 7px;
+    background: rgba(10, 11, 15, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    font-size: 11px; font-weight: 450; letter-spacing: 0.02em;
+    color: rgba(245, 245, 247, 0.90);
+    white-space: nowrap; pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.24s var(--ease), transform 0.28s var(--ease);
+  }
+  .glass-icon-btn:hover::after {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  /* Letterboxd official full-color 3-dot emblem with white lens overlaps (always full color) */
+  .ico-lb { width: 22px; height: 22px; display: block; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45)); }
+  .btn-lb:hover {
+    border-color: rgba(255, 168, 86, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 0 22px -6px rgba(0, 224, 84, 0.42);
+  }
+
+  /* 1000Kitap official redrawn white "1" + crimson "k" logo (always full color) */
+  .ico-1k { width: 19px; height: 19px; display: block; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45)); }
+  .btn-1k:hover {
+    border-color: rgba(229, 30, 37, 0.52);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 0 22px -6px rgba(229, 30, 37, 0.48);
+  }
+
+  .mute-btn.is-muted { color: rgba(245, 245, 247, 0.32); border-color: rgba(255, 255, 255, 0.08); }
+  .mute-btn svg {
+    width: 16px; height: 16px; stroke: currentColor; fill: none;
+    stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ======================= VIEW A: ALINTILAR PREMIERE STAGE (PURE QUOTE + COMPACT CTA) ======================= */
+  .quotes-view {
+    position: absolute; inset: 0; z-index: 12; pointer-events: none;
+    opacity: 0; transform: translate3d(0, 10px, 0);
+    transition: opacity 0.62s var(--ease), transform 0.68s var(--ease);
+  }
+  .app.in.tab-quotes:not(.monograph-open) .quotes-view {
+    opacity: 1; transform: translate3d(0, 0, 0);
+  }
+
+  .premiere-hero {
+    position: absolute;
+    left: var(--pad-x);
+    bottom: 58px;
+    max-width: min(640px, 50vw);
+    pointer-events: auto;
+  }
+  .app.fit-cartoon .premiere-hero {
+    max-width: min(560px, 43vw);
+    bottom: 68px;
+  }
+
+  .p-title {
+    color: #ffffff;
+    text-shadow: 0 12px 44px rgba(0, 0, 0, 0.88), 0 2px 10px rgba(0, 0, 0, 0.64);
+    text-wrap: balance;
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+  }
+  .p-title:hover { opacity: 0.94; }
+
+  /* Bespoke per-piece sculpted poster typography */
+  .p-title[data-style="octagon"] {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    font-size: clamp(34px, 3.65vw, 54px);
+    line-height: 1.13;
+    letter-spacing: 0.018em;
+    text-transform: uppercase;
+    max-width: 19ch;
+  }
+  .p-title[data-style="octagon"] em {
+    font-style: normal;
+    color: #e4e6ec;
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.96), 0 1px 4px rgba(0, 0, 0, 0.85);
+  }
+
+  .p-title[data-style="monumental"] {
+    font-family: "Cinzel", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(30px, 3.2vw, 49px);
+    line-height: 1.14;
+    letter-spacing: 0.045em;
+    max-width: 22ch;
+  }
+  .p-title[data-style="monumental"] em { font-style: normal; color: rgba(245, 245, 247, 0.76); }
+
+  .p-title[data-style="cinema-italic"] {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 500; font-style: italic;
+    font-size: clamp(34px, 3.55vw, 53px);
+    line-height: 1.14; letter-spacing: -0.012em;
+    max-width: 20ch;
+  }
+  .p-title[data-style="cinema-italic"] em { color: var(--accent); }
+
+  .p-title[data-style="editorial"] {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(34px, 3.5vw, 52px);
+    line-height: 1.10; letter-spacing: -0.02em;
+    max-width: 17ch;
+  }
+  .p-title[data-style="editorial"] em { font-style: italic; font-weight: 400; color: var(--accent); }
+
+  .p-title[data-style="sculptural"] {
+    font-family: var(--fraunces); font-optical-sizing: auto;
+    font-weight: 450;
+    font-size: clamp(29px, 3.1vw, 45px);
+    line-height: 1.16; letter-spacing: -0.02em;
+    max-width: 24ch;
+  }
+  .p-title[data-style="sculptural"] em { font-style: italic; font-weight: 380; color: var(--accent); }
+
+  .p-title[data-style="modern-bold"] {
+    font-family: "Syne", sans-serif;
+    font-weight: 700;
+    font-size: clamp(27px, 2.85vw, 43px);
+    line-height: 1.16; letter-spacing: -0.024em;
+    max-width: 22ch;
+  }
+  .p-title[data-style="modern-bold"] em { font-style: normal; color: var(--accent); }
+
+  .p-title[data-style="noir"] {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(34px, 3.6vw, 54px);
+    line-height: 1.14; letter-spacing: -0.015em;
+    max-width: 18ch;
+  }
+  .p-title[data-style="noir"] em { font-style: italic; font-weight: 400; color: var(--accent); }
+
+  .p-note {
+    margin-top: 12px;
+    font-family: var(--body-serif);
+    font-style: italic;
+    font-size: 14.5px; font-weight: 300; line-height: 1.54;
+    color: rgba(245, 245, 247, 0.74);
+    max-width: 48ch;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
+  }
+  .p-note:empty { display: none; }
+
+  .p-actions {
+    margin-top: 22px;
+    display: flex; align-items: center;
+  }
+
+  /* Modern 2026 Zero-Bevel Flat-Matte Trigger ("Oku ->") */
+  .cta-glass {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 36px; padding: 0 18px; border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    font-size: 13px; font-weight: 450; letter-spacing: -0.005em;
+    color: rgba(255, 255, 255, 0.90);
+    transition:
+      color 0.26s ease,
+      background 0.28s var(--ease),
+      border-color 0.28s var(--ease),
+      transform 0.24s var(--ease-spring);
+    will-change: transform;
+  }
+  .cta-glass:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  .cta-glass:active { transform: scale(0.96) !important; }
+  .cta-glass svg {
+    width: 13px; height: 13px; stroke: rgba(255, 255, 255, 0.62); fill: none;
+    stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+    transition: transform 0.28s var(--ease), stroke 0.26s ease;
+  }
+  .cta-glass:hover svg { transform: translateX(3px); stroke: #ffffff; }
+
+  /* Ultra-translucent Auto-Fading Ghost Chapter Rail (melts away when idle, reveals softly on navigation or bottom hover) */
+  .chapter-rail {
+    position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+    z-index: 14; display: flex; align-items: center; gap: 8px;
+    padding: 18px 28px 6px;
+    pointer-events: auto;
+    opacity: 0.08;
+    transition: opacity 0.95s var(--ease);
+  }
+  .chapter-rail.is-awake {
+    opacity: 0.56;
+    transition: opacity 0.36s var(--ease);
+  }
+  .chapter-rail:hover {
+    opacity: 0.76;
+    transition: opacity 0.3s var(--ease);
+  }
+  .ch-seg { padding: 10px 0; cursor: pointer; }
+  .ch-seg::after {
+    content: ""; display: block;
+    width: 18px; height: 1.5px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.22);
+    transition: width 0.52s var(--ease-velvet), background 0.42s ease, opacity 0.42s ease;
+  }
+  .ch-seg:hover::after { background: rgba(255, 255, 255, 0.62); width: 24px; }
+  .ch-seg.is-active::after {
+    width: 36px;
+    background: rgba(255, 255, 255, 0.72);
+    opacity: 0.9;
+  }
+
+  /* ======================= VIEW B: BUTTERY-SMOOTH YAZILAR (FLOATING LIQUID GLASS GLIDE) ======================= */
+  .writings-view {
+    position: absolute; inset: 0; z-index: 12; pointer-events: none;
+    opacity: 0; transform: translate3d(-12px, 0, 0);
+    transition: opacity 0.65s var(--ease-velvet), transform 0.72s var(--ease-velvet);
+  }
+  .app.in.tab-writings:not(.monograph-open) .writings-view {
+    opacity: 1; transform: translate3d(0, 0, 0);
+  }
+
+  .writings-index {
+    position: absolute;
+    left: var(--pad-x); top: 52%;
+    transform: translateY(-50%);
+    width: min(740px, 52vw);
+    pointer-events: auto;
+  }
+  .w-head { margin-bottom: 26px; padding-left: 6px; }
+  .w-heading {
+    font-family: var(--fraunces); font-optical-sizing: auto;
+    font-size: clamp(34px, 3.3vw, 48px);
+    font-weight: 340; font-style: italic; letter-spacing: -0.024em;
+    color: var(--accent);
+    text-shadow: 0 12px 36px rgba(0, 0, 0, 0.78), 0 0 32px var(--accent-glow);
+    transition: color 0.7s var(--ease), text-shadow 0.7s var(--ease);
+  }
+
+  .w-list {
+    position: relative;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+
+  /* Floating Apple-grade VisionOS neutral liquid glass focus highlighter (60fps JS spring-tracked for zero lag) */
+  .w-glide {
+    position: absolute; left: 0; right: 0; top: 0; z-index: 0;
+    border-radius: 16px;
+    background: linear-gradient(112deg, rgba(16, 14, 22, 0.82) 0%, rgba(14, 13, 20, 0.46) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.20),
+      0 24px 54px -18px rgba(0, 0, 0, 0.86),
+      0 0 36px -20px var(--accent-glow);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    pointer-events: none;
+    transition: border-color 0.55s ease, box-shadow 0.55s ease;
+    will-change: transform, height;
+  }
+  .w-glide::before {
+    content: ""; position: absolute; left: 10px; top: 18%; bottom: 18%; width: 2.5px;
+    border-radius: 99px;
+    background: var(--accent);
+    box-shadow: 0 0 16px var(--accent-glow);
+    transition: background 0.6s ease, box-shadow 0.6s ease;
+  }
+
+  .w-row {
+    position: relative; z-index: 1; overflow: hidden;
+    display: flex; flex-direction: column; align-items: flex-start;
+    padding: 23px 28px 23px 30px;
+    border-radius: 16px;
+    background: rgba(10, 11, 16, 0.54);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    text-align: left; color: var(--ink);
+    transition:
+      background 0.55s var(--ease-velvet),
+      border-color 0.55s var(--ease-velvet),
+      transform 0.58s var(--ease-velvet);
+  }
+  /* Live cursor specular reflection across card glass */
+  .w-row::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(320px circle at var(--cx, 50%) var(--cy, 50%), rgba(255, 255, 255, 0.08), transparent 68%);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .w-row:hover::after { opacity: 1; }
+  .w-row.is-focused {
+    background: transparent;
+    border-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .w-row:active { transform: scale(0.99); }
+
+  .w-inner {
+    width: 100%;
+    transition: transform 0.62s var(--ease-velvet);
+    will-change: transform;
+  }
+  .w-row.is-focused .w-inner {
+    transform: translate3d(8px, 0, 0);
+  }
+
+  .w-meta {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 9px;
+  }
+  .w-date {
+    font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; font-variant-numeric: tabular-nums;
+    color: rgba(245, 245, 247, 0.48);
+    transition: color 0.45s ease;
+  }
+  .w-row.is-focused .w-date { color: rgba(245, 245, 247, 0.64); }
+  .w-flair {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(245, 245, 247, 0.70);
+    transition: all 0.55s var(--ease-velvet);
+  }
+  .w-row.is-focused .w-flair {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .w-title {
+    font-family: var(--fraunces); font-optical-sizing: auto;
+    font-size: clamp(21px, 1.85vw, 27px);
+    font-weight: 400; line-height: 1.24; letter-spacing: -0.015em;
+    color: rgba(245, 245, 247, 0.84);
+    transition: color 0.48s var(--ease-velvet);
+  }
+  .w-row.is-focused .w-title { color: #ffffff; }
+  .w-title em {
+    font-style: italic; color: rgba(245, 245, 247, 0.58);
+    transition: color 0.55s var(--ease-velvet);
+  }
+  .w-row.is-focused .w-title em { color: var(--accent); }
+
+  /* Silky zero-jank grid-template-rows reveal (instead of clunky max-height) */
+  .w-sub-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.62s var(--ease-velvet),
+      opacity 0.52s var(--ease-velvet),
+      margin-top 0.62s var(--ease-velvet);
+    margin-top: 0;
+  }
+  .w-row.is-focused .w-sub-grid {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 10px;
+  }
+  .w-sub {
+    overflow: hidden;
+    font-size: 13.5px; font-weight: 300; line-height: 1.56;
+    color: rgba(245, 245, 247, 0.66); max-width: 60ch;
+  }
+
+  /* ======================= FULL-SCREEN PRESTIGE READING MONOGRAPH ======================= */
+  .monograph-layer {
+    position: absolute; inset: 0; z-index: 32;
+    background: #060709;
+    overflow-y: auto; overflow-x: hidden;
+    user-select: text;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translate3d(0, 26px, 0) scale(0.992);
+    transition: opacity 0.58s var(--ease-velvet), transform 0.68s var(--ease-velvet), visibility 0s linear 0.68s;
+    scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
+  .app.monograph-open .monograph-layer {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition: opacity 0.58s var(--ease-velvet), transform 0.68s var(--ease-velvet), visibility 0s;
+  }
+
+  .mono-progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+    z-index: 40; transition: width 0.08s linear;
+  }
+  .mono-bar {
+    position: sticky; top: 0; z-index: 36;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 26px var(--pad-x);
+    background: linear-gradient(180deg, rgba(6, 7, 9, 0.90) 0%, rgba(6, 7, 9, 0.00) 100%);
+    pointer-events: none;
+  }
+  .mono-bar > * { pointer-events: auto; }
+  .mono-back {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 18px; border-radius: 999px;
+    background: rgba(12, 13, 18, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(20px);
+    font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: rgba(245, 245, 247, 0.88);
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s var(--ease);
+  }
+  .mono-back:hover { background: var(--accent-soft); border-color: var(--accent-border); color: #ffffff; transform: translateX(-2px); }
+  .mono-back svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .mono-hero {
+    position: relative; margin-top: -88px;
+    height: min(60vh, 540px); min-height: 360px;
+    overflow: hidden; background: #050608;
+    display: flex; align-items: flex-end;
+  }
+  .mono-hero-media { position: absolute; inset: 0; overflow: hidden; }
+  .mono-hero-shade {
+    position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(180deg, rgba(6, 7, 9, 0.42) 0%, rgba(6, 7, 9, 0.12) 34%, rgba(6, 7, 9, 0.86) 80%, #060709 100%);
+  }
+  .mono-hero-inner {
+    position: relative; z-index: 3;
+    width: 100%; max-width: 820px; margin: 0 auto;
+    padding: 0 36px 40px;
+  }
+  .mono-kicker {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+  }
+  .mono-kicker-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 12px var(--accent-glow);
+  }
+  .mono-src { margin-top: 14px; font-size: 13.5px; font-weight: 350; color: rgba(245, 245, 247, 0.60); }
+
+  .mono-body-wrap {
+    width: 100%; max-width: 820px; margin: 0 auto;
+    padding: 20px 36px 96px;
+  }
+  .origin-list { display: flex; flex-direction: column; }
+  .origin-sec { padding: 36px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .sec-k {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 16px;
+  }
+  .sec-q {
+    font-family: var(--body-serif); font-style: italic;
+    font-size: 22px; font-weight: 300; line-height: 1.62;
+    color: rgba(255, 255, 255, 0.94); max-width: 52ch;
+  }
+  .sec-b {
+    font-size: 16.5px; font-weight: 350; line-height: 1.88;
+    color: rgba(245, 245, 247, 0.82); max-width: 60ch;
+  }
+  .sec-b em { font-style: italic; color: #ffffff; }
+
+  .orig-wrap { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .orig-rtl {
+    direction: rtl; unicode-bidi: isolate; display: block;
+    font-family: var(--arabic); font-size: 26px; line-height: 2.1; color: #ffffff;
+    text-align: right; padding-right: 18px;
+    border-right: 2px solid var(--accent); margin-bottom: 14px;
+  }
+  .orig-ltr {
+    font-family: var(--body-serif); font-style: italic;
+    font-size: 19px; line-height: 1.68; color: rgba(245, 245, 247, 0.88);
+    padding-left: 18px; border-left: 2px solid var(--accent);
+  }
+  .orig-tr {
+    font-family: var(--body-serif); font-style: italic;
+    font-size: 17.5px; line-height: 1.68; color: rgba(245, 245, 247, 0.72);
+  }
+  .sec-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 22px; height: 40px; padding: 0 20px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid var(--accent-border);
+    font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #ffffff; text-decoration: none;
+    transition: background 0.24s ease, border-color 0.24s ease;
+  }
+  .sec-link:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+  .essay-body {
+    font-family: var(--body-serif);
+    font-size: 18.5px; font-weight: 300; line-height: 1.88;
+    color: rgba(245, 245, 247, 0.86); max-width: 60ch;
+  }
+  .essay-body p { margin-bottom: 24px; }
+  .essay-body strong { font-weight: 500; color: #ffffff; }
+  .essay-body a.inline-link { color: #ffffff; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
+  .essay-body .art-quote {
+    margin: 34px 0; padding: 6px 0 6px 24px;
+    border-left: 2px solid var(--accent);
+    font-family: var(--body-serif); font-style: italic;
+    font-size: 23px; font-weight: 300; line-height: 1.54; color: #ffffff;
+  }
+  .essay-body .art-quote strong { font-weight: 400; color: #ffffff; }
+
+  .up-next { margin-top: 64px; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.10); }
+  .up-next-lbl {
+    font-size: 10.5px; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: rgba(245, 245, 247, 0.44); margin-bottom: 16px;
+  }
+  .up-next-card {
+    position: relative; width: 100%; height: 184px;
+    border-radius: 12px; overflow: hidden; text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex; align-items: flex-end; padding: 26px 30px;
+    transition: border-color 0.3s ease, transform 0.35s var(--ease);
+  }
+  .up-next-card:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+  .up-next-card img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.54; transition: transform 0.7s var(--ease), opacity 0.4s ease;
+  }
+  .up-next-card:hover img { transform: scale(1.04); opacity: 0.72; }
+  .up-next-card::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(6, 7, 9, 0.92) 0%, rgba(6, 7, 9, 0.45) 60%, rgba(6, 7, 9, 0.22) 100%);
+  }
+  .up-next-inner { position: relative; z-index: 2; }
+  .up-next-title { font-size: 26px; line-height: 1.15; color: #ffffff; }
+
+  /* ======================= ORIGINAL OBSIDIAN-SILK "MERHABA" INTRO & MANIFESTO ======================= */
+  .silk-atmosphere {
+    position: absolute; inset: 0; z-index: 41; overflow: hidden;
+    background: #060609;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 1.05s var(--ease-velvet), visibility 0s linear 1.05s;
+  }
+  .app.intro-open .silk-atmosphere,
+  .app.manifesto-open .silk-atmosphere {
+    opacity: 1; visibility: visible;
+    transition: opacity 1.05s var(--ease-velvet), visibility 0s;
+  }
+  /* Original bioluminescent midnight-indigo, obsidian-plum, and warm champagne silk light fields */
+  .silk-veil {
+    position: absolute; border-radius: 50%;
+    filter: blur(110px);
+    mix-blend-mode: screen;
+    will-change: transform;
+    transition: opacity 1.2s var(--ease-velvet);
+  }
+  .app.manifesto-open .silk-veil { opacity: 0.46; }
+  .sv-1 {
+    width: 68vw; height: 64vw; left: -12vw; top: -20vw;
+    background: radial-gradient(circle, rgba(164, 134, 214, 0.34) 0%, rgba(64, 48, 126, 0.22) 45%, transparent 74%);
+    animation: silkDrift1 20s ease-in-out infinite alternate;
+  }
+  .sv-2 {
+    width: 64vw; height: 60vw; right: -10vw; top: -10vw;
+    background: radial-gradient(circle, rgba(226, 178, 114, 0.30) 0%, rgba(132, 72, 46, 0.20) 48%, transparent 74%);
+    animation: silkDrift2 24s ease-in-out infinite alternate;
+  }
+  .sv-3 {
+    width: 72vw; height: 58vw; left: 16vw; bottom: -26vw;
+    background: radial-gradient(circle, rgba(84, 126, 186, 0.26) 0%, rgba(36, 42, 82, 0.20) 50%, transparent 74%);
+    animation: silkDrift3 22s ease-in-out infinite alternate;
+  }
+  .silk-vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(76% 72% at 50% 48%, rgba(6, 6, 9, 0.08) 0%, rgba(5, 6, 8, 0.84) 100%);
+    transition: background 1.0s var(--ease);
+  }
+  .app.manifesto-open .silk-vignette {
+    background: radial-gradient(74% 70% at 50% 48%, rgba(6, 6, 9, 0.48) 0%, rgba(5, 6, 8, 0.92) 100%);
+  }
+
+  @keyframes silkDrift1 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+  }
+  @keyframes silkDrift2 {
+    0%   { transform: translate3d(0, 0, 0) scale(1.04); }
+    100% { transform: translate3d(-5vw, 6vh, 0) scale(0.94); }
+  }
+  @keyframes silkDrift3 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-4vw, -5vh, 0) scale(1.08); }
+  }
+
+  .gate {
+    position: absolute; inset: 0; z-index: 42;
+    display: grid; place-items: center; padding: 40px var(--pad-x);
+    background: transparent;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.85s var(--ease-velvet), transform 0.9s var(--ease-velvet), visibility 0s linear 0.85s;
+  }
+  .gate-intro { transform: scale(1.015); }
+  .gate-manifesto { transform: translate3d(0, 14px, 0); }
+  .app.intro-open .gate-intro {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: scale(1);
+    transition: opacity 0.85s var(--ease-velvet), transform 0.9s var(--ease-velvet), visibility 0s;
+  }
+  .app.manifesto-open .gate-manifesto {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+    transition: opacity 0.92s var(--ease-velvet) 0.14s, transform 0.98s var(--ease-velvet) 0.14s, visibility 0s;
+  }
+
+  /* Opening Screen: Apple-Setup Choreography — Luminous Centered "Merhaba," -> Smooth Lift -> Cascading Letter -> Arrow Keys */
+  .intro-letter-wrap {
+    max-width: 710px; width: 100%;
+    display: flex; flex-direction: column;
+    text-align: left;
+  }
+  .intro-hello {
+    position: relative;
+    display: inline-block;
+    align-self: flex-start;
+    transform-origin: center center;
+    font-family: var(--fraunces); font-optical-sizing: auto;
+    font-size: clamp(46px, 4.8vw, 66px);
+    font-weight: 330; font-style: italic;
+    letter-spacing: -0.028em; line-height: 1.08;
+    background: linear-gradient(
+      105deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.92) 34%,
+      #fff8eb 47%,
+      #ffffff 52%,
+      #f6ddb4 58%,
+      rgba(255, 255, 255, 0.86) 72%,
+      rgba(255, 255, 255, 0.74) 100%
+    );
+    background-size: 260% 100%;
+    background-position: 110% 50%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translate3d(calc(min(355px, 44vw) - 50%), 136px, 0) scale(1.46);
+    filter: drop-shadow(0 0 0px rgba(255, 236, 200, 0));
+    will-change: transform, opacity, filter, background-position;
+  }
+  .app.booted.intro-open .intro-hello {
+    animation:
+      helloEntrance 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards,
+      helloShine 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards,
+      helloLift 1.18s cubic-bezier(0.19, 1, 0.22, 1) 2.05s forwards,
+      helloIdleGlow 5.5s ease-in-out 3.3s infinite alternate;
+  }
+  .app.instant .intro-hello {
+    animation: none;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    background-position: 50% 50%;
+    filter: drop-shadow(0 0 26px rgba(255, 234, 198, 0.32));
+  }
+  @keyframes helloEntrance {
+    0%   { opacity: 0; transform: translate3d(calc(min(355px, 44vw) - 50%), 150px, 0) scale(1.38); }
+    100% { opacity: 1; transform: translate3d(calc(min(355px, 44vw) - 50%), 136px, 0) scale(1.46); }
+  }
+  @keyframes helloShine {
+    0%   { background-position: 110% 50%; filter: drop-shadow(0 0 8px rgba(255, 234, 198, 0.14)); }
+    52%  { background-position: 46% 50%;  filter: drop-shadow(0 0 44px rgba(255, 238, 204, 0.65)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.48)); }
+    100% { background-position: 24% 50%;  filter: drop-shadow(0 0 24px rgba(255, 234, 198, 0.34)); }
+  }
+  @keyframes helloLift {
+    0%   { transform: translate3d(calc(min(355px, 44vw) - 50%), 136px, 0) scale(1.46); }
+    100% { transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes helloIdleGlow {
+    0%   { background-position: 24% 50%; filter: drop-shadow(0 0 20px rgba(255, 234, 198, 0.26)); }
+    100% { background-position: 62% 50%; filter: drop-shadow(0 0 32px rgba(255, 238, 206, 0.44)); }
+  }
+
+  .intro-prose {
+    font-family: var(--sans);
+    font-size: clamp(16px, 1.24vw, 18.5px);
+    font-weight: 350; line-height: 1.84; letter-spacing: -0.008em;
+    color: rgba(245, 245, 247, 0.88);
+    text-wrap: pretty;
+  }
+  .intro-prose .i-seg {
+    display: inline;
+    opacity: 0;
+    transition: opacity 0.95s var(--ease-velvet);
+  }
+  .app.booted.intro-open .intro-prose .i-seg { opacity: 1; }
+  .app.booted.intro-open .intro-prose .i-seg:nth-child(1) { transition-delay: 2.65s; }
+  .app.booted.intro-open .intro-prose .i-seg:nth-child(2) { transition-delay: 2.95s; }
+  .app.booted.intro-open .intro-prose .i-seg:nth-child(3) { transition-delay: 3.25s; }
+  .app.booted.intro-open .intro-prose .i-seg:nth-child(4) { transition-delay: 3.55s; }
+  .app.booted.intro-open .intro-prose .i-seg:nth-child(5) { transition-delay: 3.85s; }
+  .app.booted.intro-open .intro-prose .i-seg:nth-child(6) { transition-delay: 4.15s; }
+  .app.booted.intro-open .intro-prose .i-seg:nth-child(7) { transition-delay: 4.45s; }
+
+  .intro-prose-wrap {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 0.9s var(--ease-velvet) 2.58s, transform 1.15s var(--ease-velvet) 2.58s;
+    will-change: opacity, transform;
+  }
+  .app.booted.intro-open .intro-prose-wrap {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .intro-nav-prompt {
+    margin-top: 38px; padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex; align-items: center; gap: 20px;
+    opacity: 0; transform: translate3d(0, 12px, 0);
+    transition: opacity 1.0s var(--ease-velvet) 4.65s, transform 1.05s var(--ease-velvet) 4.65s;
+  }
+  .app.booted.intro-open .intro-nav-prompt { opacity: 1; transform: translate3d(0, 0, 0); }
+
+  /* Ultra-Modern Floating Translucent Glass Arrow Keycaps (zero clunky plastic bezel!) */
+  .mac-kbd {
+    display: grid;
+    grid-template-columns: repeat(3, 36px);
+    grid-template-rows: repeat(2, 26px);
+    gap: 6px;
+  }
+  .mac-key {
+    display: grid; place-items: center;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    color: rgba(245, 245, 247, 0.72);
+    cursor: pointer;
+    transition: transform 0.22s var(--ease-spring), background 0.26s ease, border-color 0.26s ease, color 0.26s ease, box-shadow 0.28s ease;
+  }
+  .mac-key svg {
+    width: 11px; height: 11px;
+    stroke: currentColor; fill: none;
+    stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+    display: block;
+  }
+  .mac-key.k-up { grid-column: 2; grid-row: 1; }
+  .mac-key.k-left { grid-column: 1; grid-row: 2; }
+  .mac-key.k-down { grid-column: 2; grid-row: 2; }
+  .mac-key.k-right { grid-column: 3; grid-row: 2; }
+
+  @keyframes keyBreathe {
+    0%, 100% { border-color: rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.035); }
+    50%      { border-color: rgba(244, 223, 196, 0.34); background: rgba(255, 255, 255, 0.085); color: #ffffff; }
+  }
+  .app.intro-open.booted .mac-key.k-right { animation: keyBreathe 3.2s ease-in-out 1.4s infinite; }
+
+  .mac-key.is-lit, .mac-key:hover {
+    animation: none;
+    transform: translateY(-1px) scale(1.04);
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(244, 223, 196, 0.58);
+    color: #ffffff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.30),
+      0 0 18px -2px rgba(244, 223, 196, 0.38);
+  }
+  .mac-key:active { transform: scale(0.94); }
+  .mac-keys-label {
+    font-size: 13.5px; font-weight: 400; letter-spacing: 0.01em;
+    color: rgba(245, 245, 247, 0.68);
+  }
+
+  /* Gate 2: Celil's Verbatim Personal Manifesto */
+  .mani-inner {
+    max-width: 710px; width: 100%;
+    display: flex; flex-direction: column;
+  }
+  .mani-greeting {
+    font-family: var(--fraunces); font-optical-sizing: auto;
+    font-size: clamp(32px, 3.2vw, 44px);
+    font-weight: 380; font-style: italic; letter-spacing: -0.022em;
+    color: #ffffff;
+    margin-bottom: 22px;
+    opacity: 0; transform: translate3d(0, 12px, 0);
+    transition: opacity 0.85s var(--ease) 0.14s, transform 0.92s var(--ease) 0.14s;
+  }
+  .app.manifesto-open .mani-greeting { opacity: 1; transform: translate3d(0, 0, 0); }
+
+  .mani-prose {
+    font-family: var(--sans);
+    font-size: clamp(16px, 1.24vw, 18.5px);
+    font-weight: 350; line-height: 1.84; letter-spacing: -0.008em;
+    color: rgba(245, 245, 247, 0.88);
+    text-wrap: pretty;
+    opacity: 0; transform: translate3d(0, 12px, 0);
+    transition: opacity 0.95s var(--ease) 0.28s, transform 1.0s var(--ease) 0.28s;
+  }
+  .app.manifesto-open .mani-prose { opacity: 1; transform: translate3d(0, 0, 0); }
+
+  .mani-footer {
+    margin-top: 38px; padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    opacity: 0; transform: translate3d(0, 8px, 0);
+    transition: opacity 0.85s var(--ease) 0.52s, transform 0.9s var(--ease) 0.52s;
+  }
+  .app.manifesto-open .mani-footer { opacity: 1; transform: translate3d(0, 0, 0); }
+
+  .mani-keys-mini {
+    display: flex; align-items: center; gap: 18px;
+  }
+  .mani-keys-mini .mac-kbd {
+    grid-template-columns: repeat(3, 30px);
+    grid-template-rows: repeat(2, 22px);
+    gap: 5px;
+  }
+  .mani-keys-mini .mac-key { border-radius: 6px; }
+  .mani-keys-mini .mac-key svg { width: 9.5px; height: 9.5px; }
+
+  .mani-enter {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 38px; padding: 0 20px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    backdrop-filter: blur(20px);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: rgba(255, 255, 255, 0.92);
+    transition: all 0.32s var(--ease);
+  }
+  .mani-enter:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.48);
+    transform: translateY(-1px);
+  }
+  .mani-enter svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.28s var(--ease); }
+  .mani-enter:hover svg { transform: translateX(3px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.05s !important; animation: none !important; }
+  }
+  .app.instant, .app.instant * { transition-duration: 0s !important; transition-delay: 0s !important; }
+</style>
+</head>
+<body>
+  <div class="app intro-open tab-quotes" id="app">
+    <div class="cursor-aura" aria-hidden="true"></div>
+
+    <!-- Full-Screen Cinema Stage -->
+    <div class="stage" id="stage">
+      <div class="slides" id="slides" aria-hidden="true"></div>
+      <div class="scrim" aria-hidden="true"></div>
+      <canvas id="particles" aria-hidden="true"></canvas>
+
+      <!-- Top Bar: Independent Ultra-Transparent Glass Tabs + Official Full-Color Letterboxd, 1000Kitap & Sound -->
+      <header class="topbar" role="banner">
+        <nav class="tabs" id="tabs-nav" role="tablist" aria-label="Bölümler">
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" id="tab-quotes">Alıntılar</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" id="tab-writings">Yazılar</button>
+        </nav>
+
+        <div class="top-tools">
+          <a href="https://letterboxd.com/celilyldrm/" target="_blank" rel="noopener noreferrer" class="glass-icon-btn btn-lb" data-tip="Letterboxd" aria-label="Letterboxd profilim">
+            <svg class="ico-lb" viewBox="0 0 380 144" aria-hidden="true">
+              <circle cx="71" cy="72" r="70" fill="#FF8000"/>
+              <circle cx="190" cy="72" r="70" fill="#00E054"/>
+              <circle cx="309" cy="72" r="70" fill="#40BCF4"/>
+              <path d="M130.5 109C123.8 98.3 119.9 85.6 119.9 72C119.9 58.4 123.8 45.7 130.5 35C137.2 45.7 141.1 58.4 141.1 72C141.1 85.6 137.2 98.3 130.5 109Z" fill="#FFFFFF"/>
+              <path d="M249.5 35C256.2 45.7 260.1 58.4 260.1 72C260.1 85.6 256.2 98.3 249.5 109C242.8 98.3 238.9 85.6 238.9 72C238.9 58.4 242.8 45.7 249.5 35Z" fill="#FFFFFF"/>
+            </svg>
+          </a>
+          <a href="https://1000kitap.com/celillesenn" target="_blank" rel="noopener noreferrer" class="glass-icon-btn btn-1k" data-tip="1000Kitap" aria-label="1000Kitap profilim">
+            <svg class="ico-1k" viewBox="0 0 28 28" aria-hidden="true">
+              <!-- Official 1000Kitap "1" (pure white) + "k" (signature red #E51E25) -->
+              <path fill="#FFFFFF" d="M7.45 4.2h3.15c.22 0 .4.18.4.4v18.8c0 .22-.18.4-.4.4H7.8c-.22 0-.4-.18-.4-.4V9.45L4.3 12.1c-.18.15-.45.13-.6-.04l-1.55-1.75c-.15-.17-.13-.43.04-.58l4.98-5.38c.08-.1.18-.15.28-.15z"/>
+              <path fill="#E51E25" d="M13.6 4.2h2.85c.22 0 .4.18.4.4v10.25l5.15-5.68c.08-.09.19-.14.31-.14h3.3c.34 0 .52.4.29.66l-5.62 6.08 6.18 7.36c.22.26.03.67-.31.67h-3.35c-.13 0-.25-.06-.33-.16l-4.7-5.94-.92.96v4.74c0 .22-.18.4-.4.4H13.6c-.22 0-.4-.18-.4-.4V4.6c0-.22.18-.4.4-.4z"/>
+            </svg>
+          </a>
+          <button type="button" class="glass-icon-btn mute-btn" id="btn-mute" data-tip="Ses" aria-label="Sesi aç / kapat">
+            <svg viewBox="0 0 24 24" id="ico-mute">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW A: ALINTILAR PREMIERE STAGE (Pure Quote + Compact "Oku ->" + Translucent Rail) -->
+      <section class="quotes-view" id="quotes-view" aria-live="polite">
+        <main class="premiere-hero" id="premiere-hero">
+          <h1 class="p-title" id="p-title" data-style="editorial"></h1>
+          <p class="p-note" id="p-note"></p>
+          <div class="p-actions">
+            <button type="button" class="cta-glass" id="btn-open">
+              <span>Oku</span>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </main>
+
+        <div class="chapter-rail" id="chapter-rail" aria-label="Bölümler"></div>
+      </section>
+
+      <!-- VIEW B: BUTTERY-SMOOTH YAZILAR (Gliding Liquid Glass Card Aura + Live Music Crossfade) -->
+      <section class="writings-view" id="writings-view">
+        <div class="writings-index">
+          <div class="w-head">
+            <h2 class="w-heading" id="w-heading">Yazılarım</h2>
+          </div>
+          <div class="w-list" id="w-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Full-Screen Prestige Reading Monograph -->
+    <article class="monograph-layer" id="monograph-layer" aria-label="Okuma">
+      <div class="mono-progress" id="mono-progress"></div>
+      <div class="mono-bar">
+        <button type="button" class="mono-back" id="btn-mono-close">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+          <span>Sahneye Dön</span>
+        </button>
+      </div>
+      <div id="mono-content"></div>
+    </article>
+
+    <!-- Original Obsidian-Silk Atmospheric Backdrop (shared across Merhaba & Manifesto) -->
+    <div class="silk-atmosphere" aria-hidden="true">
+      <div class="silk-veil sv-1"></div>
+      <div class="silk-veil sv-2"></div>
+      <div class="silk-veil sv-3"></div>
+      <div class="silk-vignette"></div>
+    </div>
+
+    <!-- Opening Screen: Celil's Verbatim Personal Letter FIRST + Modern Floating Glass Arrow Keys -->
+    <div class="gate gate-intro" id="gate-intro">
+      <div class="intro-letter-wrap">
+        <h1 class="intro-hello">Merhaba,</h1>
+        <div class="intro-prose-wrap">
+          <p class="intro-prose" id="intro-prose"><span class="i-seg">Fikir ağacıma hoş geldin. </span><span class="i-seg">Kendimi bildim bileli yazmayı ve yazdıklarımı paylaşmayı seven bir insanım. </span><span class="i-seg">Bu zamana kadar önce Discord'daki felsefe ve kitap sunucularında, sonrasında Reddit'te, en sonunda da Medium'da yazılarımı paylaştım. </span><span class="i-seg">Yıllar sonra yazmaktan çok "kendimi ifade etme" kavramına yakın olduğumu fark ettim. </span><span class="i-seg">Hatta yabancı bir dilde bile kendimi "Celilce" ifade edebildiğimi gördüm. </span><span class="i-seg">Burada sana göstermek istediğim şey; bilgilerden ya da yakaladığım detaylardan ziyade, olguların bana nasıl etki ettiği ve bunları nasıl içselleştirdiğim. </span><span class="i-seg">Ben bana benzeyen insanların içeriklerini, sanatlarını gördüğümde kıpır kıpır oluyorum; dilerim aynı etkiyi ben de muhataplarında bırakabilirim.</span></p>
+        </div>
+        <div class="intro-nav-prompt">
+          <div class="mac-kbd" id="intro-kbd" aria-label="Yön tuşları">
+            <button type="button" class="mac-key k-up" data-key="ArrowUp" aria-label="Yukarı yön tuşu"><svg viewBox="0 0 16 16"><path d="M8 12.5V3.5M4.2 7.2L8 3.5l3.8 3.7"/></svg></button>
+            <button type="button" class="mac-key k-left" data-key="ArrowLeft" aria-label="Sol yön tuşu"><svg viewBox="0 0 16 16"><path d="M12.5 8H3.5M7.2 4.2L3.5 8l3.7 3.8"/></svg></button>
+            <button type="button" class="mac-key k-down" data-key="ArrowDown" aria-label="Aşağı yön tuşu"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M4.2 8.8L8 12.5l3.8-3.7"/></svg></button>
+            <button type="button" class="mac-key k-right" data-key="ArrowRight" aria-label="Sağ yön tuşu"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.8 4.2L12.5 8l-3.7 3.8"/></svg></button>
+          </div>
+          <p class="mac-keys-label">Lütfen yön tuşlarını kullanın.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="leaves.js?v=14"></script>
+<script>
+"use strict";
+
+const QUOTES = window.FA_LEAVES || [];
+const WRITINGS = window.FA_WRITINGS || [];
+const MANI = (window.FA_MANIFESTO && window.FA_MANIFESTO.tr) || {};
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const TITLE_FONT_MAP = {
+  octagon:        '"Oswald", sans-serif',
+  monumental:     '"Cinzel", Georgia, serif',
+  'cinema-italic':'"Playfair Display", Georgia, serif',
+  editorial:      '"Playfair Display", Georgia, serif',
+  sculptural:     '"Fraunces", Georgia, serif',
+  'modern-bold':  '"Syne", sans-serif',
+  noir:           '"Playfair Display", Georgia, serif'
+};
+
+function hexToRgba(hex, alpha) {
+  const m = String(hex || '').replace('#', '');
+  if (m.length !== 6) return `rgba(255, 255, 255, ${alpha})`;
+  const r = parseInt(m.slice(0, 2), 16), g = parseInt(m.slice(2, 4), 16), b = parseInt(m.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/* ======================= PURE SINGLE-TRACK AUDIO ENGINE (ZERO LEAK, ZERO SYNTH BEEPS) ======================= */
+const SoundEngine = (() => {
+  const AUDIO = {
+    intro: 'assets/audio/intro.mp3',   // Hitman: Blood Money — Amb Zone (Intro only)
+    snow:  'assets/audio/snow.mp3'     // Øneheart x Reidenshi — Snowfall Slowed (Alıntılar only)
+  };
+  let ctx = null, master = null, introGain = null, chillGain = null, chillLp = null;
+  let introSrc = null, chillSrc = null, started = false, muted = false, scene = 'man';
+  let writingActiveKey = null;
+
+  const writingTracks = {
+    beach:      { el: new Audio('assets/audio/the_beach_climax.mp3'),          maxVol: 0.11 },
+    olumedogru: { el: new Audio('assets/audio/657_hayat_verdin_inst.mp3?v=6'), maxVol: 0.12 }
+  };
+  Object.values(writingTracks).forEach(t => { t.el.loop = true; t.el.volume = 0; t.el.preload = 'none'; });
+
+  const bufP = {};
+
+  function ensureCtx() {
+    if (ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0.85;
+
+    // Isolated Amb Zone bus -> master
+    introGain = ctx.createGain(); introGain.gain.value = 0.0001;
+    const introLp = ctx.createBiquadFilter(); introLp.type = 'lowpass'; introLp.frequency.value = 2300; introLp.Q.value = 0.5;
+    introLp.connect(introGain);
+    introGain.connect(master);
+    introGain._lp = introLp;
+
+    // Isolated Snowfall bus (reverb strictly INSIDE chillGain so ZERO sound ever leaks to master when stopped!)
+    chillGain = ctx.createGain(); chillGain.gain.value = 0.0001;
+    chillLp = ctx.createBiquadFilter(); chillLp.type = 'lowpass'; chillLp.frequency.value = 1650; chillLp.Q.value = 0.6;
+    const chillRev = ctx.createConvolver();
+    const sr = ctx.sampleRate, len = Math.floor(sr * 2.4), imp = ctx.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) {
+      const d = imp.getChannelData(c);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8);
+    }
+    chillRev.buffer = imp;
+    const chillWet = ctx.createGain(); chillWet.gain.value = 0.22;
+    chillLp.connect(chillGain);
+    chillLp.connect(chillRev);
+    chillRev.connect(chillWet);
+    chillWet.connect(chillGain);
+    chillGain.connect(master);
+
+    master.connect(ctx.destination);
+  }
+
+  function loadBuf(key) {
+    ensureCtx();
+    if (!bufP[key]) {
+      bufP[key] = fetch(AUDIO[key]).then(r => { if (!r.ok) throw new Error('audio'); return r.arrayBuffer(); })
+        .then(ab => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)))
+        .catch(e => { bufP[key] = null; throw e; });
+    }
+    return bufP[key];
+  }
+
+  const ramp = (param, to, sec) => {
+    const now = ctx.currentTime;
+    param.cancelScheduledValues(now);
+    param.setValueAtTime(Math.max(0.0001, param.value), now);
+    param.exponentialRampToValueAtTime(to, now + sec);
+  };
+
+  function writingFadeLoop() {
+    requestAnimationFrame(writingFadeLoop);
+    if (muted || !started || document.hidden) return;
+    const inW = scene === 'writings' || scene === 'writings-read';
+    const scale = scene === 'writings-read' ? 0.72 : 1.0;
+    for (const [k, t] of Object.entries(writingTracks)) {
+      if (inW && k === writingActiveKey) {
+        if (t.el.paused) t.el.play().catch(() => {});
+        const target = t.maxVol * scale;
+        if (Math.abs(t.el.volume - target) > 0.002) t.el.volume += (target - t.el.volume) * 0.04;
+      } else {
+        if (t.el.volume > 0.003) t.el.volume = Math.max(0, t.el.volume - 0.006);
+        else if (!t.el.paused) { t.el.volume = 0; t.el.pause(); }
+      }
+    }
+  }
+  requestAnimationFrame(writingFadeLoop);
+
+  function ensureIntro() {
+    if (!ctx || muted || scene !== 'man') return;
+    loadBuf('intro').then(buf => {
+      if (muted || scene !== 'man') return;
+      if (!introSrc) {
+        introSrc = ctx.createBufferSource(); introSrc.buffer = buf; introSrc.loop = true; introSrc.playbackRate.value = 0.93;
+        introSrc.connect(introGain._lp); introSrc.start(0);
+      }
+      ramp(introGain.gain, 0.115, 1.8);
+    }).catch(() => {});
+  }
+  function stopIntro() {
+    if (!ctx || !introGain) return;
+    ramp(introGain.gain, 0.0001, 0.85);
+    const old = introSrc; introSrc = null;
+    if (old) setTimeout(() => { try { old.stop(); old.disconnect(); } catch (e) {} }, 950);
+  }
+  function stopChill() {
+    if (!ctx || !chillGain) return;
+    ramp(chillGain.gain, 0.0001, 0.65);
+    const old = chillSrc; chillSrc = null;
+    if (old) setTimeout(() => { try { old.stop(); old.disconnect(); } catch (e) {} }, 750);
+  }
+  function ensureChill() {
+    if (!ctx || muted) return;
+    if (scene !== 'in' && scene !== 'read') {
+      stopChill();
+      return;
+    }
+    const targetGain = scene === 'read' ? 0.08 : 0.115;
+    const targetLp = scene === 'read' ? 920 : 1700;
+    loadBuf('snow').then(buf => {
+      if (muted || (scene !== 'in' && scene !== 'read')) return;
+      if (!chillSrc) {
+        chillSrc = ctx.createBufferSource(); chillSrc.buffer = buf; chillSrc.loop = true; chillSrc.playbackRate.value = 0.96;
+        chillSrc.connect(chillLp); chillSrc.start(0);
+      }
+      ramp(chillGain.gain, targetGain, 1.4);
+      ramp(chillLp.frequency, targetLp, 0.9);
+    }).catch(() => {});
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx || !started) return;
+    if (document.hidden) { ctx.suspend(); Object.values(writingTracks).forEach(t => t.el.pause()); }
+    else if (!muted) ctx.resume();
+  });
+
+  return {
+    start() {
+      ensureCtx(); started = true;
+      if (ctx.state === 'suspended') ctx.resume();
+      if (muted) return;
+      if (scene === 'man') { stopChill(); ensureIntro(); setTimeout(() => { loadBuf('snow').catch(() => {}); }, 800); }
+      else if (scene === 'in' || scene === 'read') { stopIntro(); ensureChill(); }
+      else { stopIntro(); stopChill(); }
+    },
+    setScene(st) {
+      scene = st;
+      if (!ctx || muted) return;
+      if (scene === 'man') { stopChill(); ensureIntro(); }
+      else if (scene === 'in' || scene === 'read') { stopIntro(); ensureChill(); }
+      else {
+        // Writings mode: hard-stop both Amb Zone and Snowfall so ZERO overlap occurs!
+        stopIntro();
+        stopChill();
+      }
+    },
+    setTrack(key) {
+      if (writingTracks[key]) {
+        writingActiveKey = key;
+        if (started && !muted && (scene === 'writings' || scene === 'writings-read')) writingTracks[key].el.play().catch(() => {});
+      }
+    },
+    // Silent tactile API (zero harsh synth beeps on arrow keys or clicks)
+    tick() {},
+    hover() {},
+    tab() {},
+    open() {},
+    close() {},
+    toggleMute() {
+      muted = !muted; ensureCtx();
+      if (muted) { ramp(master.gain, 0.0001, 0.25); Object.values(writingTracks).forEach(t => t.el.pause()); }
+      else {
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+        master.gain.cancelScheduledValues(now);
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.exponentialRampToValueAtTime(0.85, now + 0.4);
+        this.start();
+        if ((scene === 'writings' || scene === 'writings-read') && writingActiveKey && writingTracks[writingActiveKey]) {
+          writingTracks[writingActiveKey].el.play().catch(() => {});
+        }
+      }
+      return !muted;
+    }
+  };
+})();
+
+/* ======================= LIVING PARTICLES (YAZILAR ONLY: EREDIN EMBERS & NIGHTHAWKS DUST) ======================= */
+const Particles = (() => {
+  const cv = document.getElementById('particles');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, mode = 'none';
+  const pts = Array.from({ length: 58 }, () => ({
+    x: Math.random(), y: Math.random(),
+    vy: 0.00055 + Math.random() * 0.0016,
+    r: 0.8 + Math.random() * 2.1,
+    a: 0.18 + Math.random() * 0.56,
+    ph: Math.random() * Math.PI * 2
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.width = Math.max(1, Math.round(window.innerWidth * dpr));
+    H = cv.height = Math.max(1, Math.round(window.innerHeight * dpr));
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const PALETTES = {
+    embers:     ['255, 224, 180', '255, 115, 48',  1.15, 3.6],
+    nighthawks: ['254, 243, 199', '243, 207, 122', 0.42, 3.2]
+  };
+
+  let last = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (REDUCED || document.hidden || mode === 'none' || !PALETTES[mode]) return;
+    ctx.clearRect(0, 0, W, H);
+    const [c0, c1, spd, rMul] = PALETTES[mode];
+
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      p.ph += dt * 1.8;
+      p.y -= p.vy * (dt * 60) * spd;
+      p.x += Math.sin(p.ph * 0.8) * 0.00038 * (dt * 60);
+      if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+      const px = p.x * W, py = p.y * H;
+      const alpha = p.a * 0.92 * (0.68 + 0.32 * Math.sin(p.ph));
+      const rad = p.r * rMul;
+      const g = ctx.createRadialGradient(px, py, 0, px, py, rad);
+      g.addColorStop(0, `rgba(${c0}, ${alpha.toFixed(3)})`);
+      g.addColorStop(0.46, `rgba(${c1}, ${(alpha * 0.56).toFixed(3)})`);
+      g.addColorStop(1, `rgba(${c1}, 0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  requestAnimationFrame(loop);
+  return {
+    setMode: m => {
+      mode = m || 'none';
+      if (mode === 'none' || !PALETTES[mode]) ctx.clearRect(0, 0, W, H);
+    }
+  };
+})();
+
+/* ======================= MACBOOK TACTILE CONTROLLER ======================= */
+(function initApp() {
+  const app = document.getElementById('app');
+  const $ = s => document.querySelector(s);
+
+  const slidesEl = $('#slides');
+  const tabQuotes = $('#tab-quotes');
+  const tabWritings = $('#tab-writings');
+  const btnMute = $('#btn-mute');
+  const icoMute = $('#ico-mute');
+
+  const premiereHero = $('#premiere-hero');
+  const pTitle = $('#p-title');
+  const pNote = $('#p-note');
+  const btnOpen = $('#btn-open');
+  const chapterRail = $('#chapter-rail');
+
+  const wList = $('#w-list');
+  let wGlide = null;
+  const glideState = { y: 0, h: 0, ready: false };
+
+  const monoLayer = $('#monograph-layer');
+  const monoContent = $('#mono-content');
+  const monoProgress = $('#mono-progress');
+  const btnMonoClose = $('#btn-mono-close');
+
+  let curTab = 'quotes';
+  let quoteIdx = 0;
+  let writingIdx = 0;
+  let heroAnim = null;
+  let wheelLock = 0;
+  let gateTransitioning = false;
+
+  const RTL_RUN = /([\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF][\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF\s:\/،؛.]*[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF])/;
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const noOrphan = s => String(s).replace(/Dao De Jing 64/g, 'Dao\u00A0De\u00A0Jing\u00A064').replace(/\s+(\d+)([.,;:]?)$/, '\u00A0$1$2');
+
+  /* ---- 60fps Inertial Spring Mouse Parallax + Reactive Cursor Aura ---- */
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0, mx: window.innerWidth * 0.5, my: window.innerHeight * 0.5, tmx: window.innerWidth * 0.5, tmy: window.innerHeight * 0.5 };
+  if (!REDUCED) {
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      ptr.tx = (e.clientX / window.innerWidth) - 0.5;
+      ptr.ty = (e.clientY / window.innerHeight) - 0.5;
+      ptr.tmx = e.clientX;
+      ptr.tmy = e.clientY;
+      if (curTab === 'quotes' && e.clientY > window.innerHeight - 130) wakeRail(1800);
+    });
+    (function parallaxLoop() {
+      requestAnimationFrame(parallaxLoop);
+      if (document.hidden) return;
+      ptr.x += (ptr.tx - ptr.x) * 0.06;
+      ptr.y += (ptr.ty - ptr.y) * 0.06;
+      ptr.mx += (ptr.tmx - ptr.mx) * 0.11;
+      ptr.my += (ptr.tmy - ptr.my) * 0.11;
+      slidesEl.style.transform = `translate3d(${(-ptr.x * 16).toFixed(2)}px, ${(-ptr.y * 10).toFixed(2)}px, 0)`;
+      app.style.setProperty('--mx', ptr.mx.toFixed(1) + 'px');
+      app.style.setProperty('--my', ptr.my.toFixed(1) + 'px');
+    })();
+
+    btnOpen.addEventListener('pointermove', e => {
+      const r = btnOpen.getBoundingClientRect();
+      const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 4.5;
+      const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 3.2;
+      btnOpen.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    });
+    btnOpen.addEventListener('pointerleave', () => { btnOpen.style.transform = ''; });
+  }
+
+  function syncTabPill() {}
+  window.addEventListener('resize', () => { syncWritingGlide(true); });
+
+  /* ---- Build Full-Bleed Cinema Slides ---- */
+  function buildMediaMarkup(item, isStill) {
+    const media = item.scene || item.media || item.img;
+    const focal = item.focal || '68% 50%';
+    let inner = '';
+    if (item.fit === 'portrait-right') {
+      inner = `<img class="slide-amb" src="${media}" alt="" loading="eager" />`
+            + `<img class="slide-portrait" src="${media}" alt="" style="object-position:${focal}" loading="eager" />`;
+    } else if (item.fit === 'cinema-band') {
+      inner = `<img class="slide-amb" src="${media}" alt="" loading="eager" />`
+            + `<img class="slide-band" src="${media}" alt="" loading="eager" />`;
+    } else if (item.fit === 'cartoon-right') {
+      inner = `<img class="slide-cartoon-amb" src="${media}" alt="" loading="eager" />`
+            + `<img class="slide-cartoon" src="${media}" alt="" loading="eager" />`;
+    } else {
+      inner = `<img class="slide-media ${isStill ? 'is-still' : ''}" src="${media}" alt="" style="object-position:${focal}" loading="eager" />`;
+    }
+    if (item.video) {
+      inner += `<video class="slide-video" src="${item.video}" poster="${media}" muted loop playsinline preload="auto" style="object-position:${focal}"></video>`;
+    }
+    return inner;
+  }
+
+  const allEntries = [
+    ...QUOTES.map((q, i) => ({ key: 'quotes-' + i, item: q })),
+    ...WRITINGS.map((w, i) => ({ key: 'writings-' + i, item: w }))
+  ];
+  slidesEl.innerHTML = allEntries.map(({ key, item }) => `<div class="slide" data-key="${key}">${buildMediaMarkup(item, true)}</div>`).join('');
+
+  const slideMap = new Map();
+  slidesEl.querySelectorAll('.slide').forEach(el => {
+    slideMap.set(el.dataset.key, el);
+    const v = el.querySelector('video');
+    if (v) {
+      if (v.readyState >= 2) v.classList.add('is-ready');
+      else {
+        v.addEventListener('loadeddata', () => v.classList.add('is-ready'), { once: true });
+        v.addEventListener('canplay', () => v.classList.add('is-ready'), { once: true });
+      }
+    }
+  });
+
+  function syncActiveSlide() {
+    const target = curTab + '-' + curIdx();
+    slideMap.forEach((el, key) => {
+      const on = key === target;
+      el.classList.toggle('is-active', on);
+      const v = el.querySelector('video');
+      if (v) {
+        if (on && !document.hidden) v.play().catch(() => {});
+        else v.pause();
+      }
+    });
+  }
+
+  const curList = () => curTab === 'quotes' ? QUOTES : WRITINGS;
+  const curIdx = () => curTab === 'quotes' ? quoteIdx : writingIdx;
+
+  function applyTheme() {
+    const item = curList()[curIdx()];
+    if (!item) return;
+    const acc = item.accent || '#e50914';
+    app.style.setProperty('--accent', acc);
+    app.style.setProperty('--accent-soft', item.soft || hexToRgba(acc, 0.16));
+    app.style.setProperty('--accent-border', item.border || hexToRgba(acc, 0.42));
+    app.style.setProperty('--accent-glow', item.glow || hexToRgba(acc, 0.40));
+    app.classList.toggle('fit-cartoon', curTab === 'quotes' && item.fit === 'cartoon-right');
+    Particles.setMode(curTab === 'writings' ? (item.particleMode || 'embers') : 'none');
+    syncActiveSlide();
+    if (curTab === 'writings' && item.trackKey) SoundEngine.setTrack(item.trackKey);
+  }
+
+  /* ---- Quotes Auto-Fading Chapter Rail ---- */
+  let railTimer = null;
+  function wakeRail(ms = 2100) {
+    if (!chapterRail) return;
+    chapterRail.classList.add('is-awake');
+    clearTimeout(railTimer);
+    railTimer = setTimeout(() => chapterRail.classList.remove('is-awake'), ms);
+  }
+  function renderChapters() {
+    chapterRail.innerHTML = QUOTES.map((_, i) => `<button type="button" class="ch-seg ${i === quoteIdx ? 'is-active' : ''}" data-idx="${i}" aria-label="Alıntı ${i + 1}"></button>`).join('');
+  }
+  function syncChapters() {
+    chapterRail.querySelectorAll('.ch-seg').forEach((el, i) => el.classList.toggle('is-active', i === quoteIdx));
+    wakeRail(2100);
+  }
+
+  function renderQuoteHero(animate = false) {
+    const q = QUOTES[quoteIdx];
+    if (!q) return;
+    const qt = q.tr;
+    pTitle.dataset.style = q.titleStyle || 'editorial';
+    pTitle.innerHTML = `${qt.p[0]} ${qt.p[1]} <em>${qt.p[2]}</em>`;
+    pNote.textContent = qt.visualNote || '';
+
+    if (animate && !REDUCED && premiereHero.animate) {
+      if (heroAnim) heroAnim.cancel();
+      heroAnim = premiereHero.animate(
+        [
+          { opacity: 0, transform: 'translate3d(0, 12px, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+        ],
+        { duration: 480, easing: 'cubic-bezier(0.19, 1, 0.22, 1)', fill: 'none' }
+      );
+    }
+  }
+
+  /* ---- Buttery-Smooth Yazılar List with 60fps Spring-Tracked Floating Liquid Glass ---- */
+  function renderWritingsList() {
+    wList.innerHTML = `<div class="w-glide" id="w-glide" aria-hidden="true"></div>` + WRITINGS.map((w, i) => {
+      const wt = w.tr;
+      return `<button type="button" class="w-row ${i === writingIdx ? 'is-focused' : ''}" data-idx="${i}">
+        <div class="w-inner">
+          <div class="w-meta">
+            <span class="w-date">${esc(wt.date)}</span>
+            <span class="w-flair">${esc(wt.flair)}</span>
+          </div>
+          <div class="w-title">${wt.titleHtml}</div>
+          <div class="w-sub-grid"><div class="w-sub">${esc(wt.preview)}</div></div>
+        </div>
+      </button>`;
+    }).join('');
+    wGlide = wList.querySelector('#w-glide');
+    glideState.ready = false;
+    requestAnimationFrame(() => syncWritingGlide(true));
+  }
+
+  function syncWritingGlide(snap = false) {
+    if (!wGlide) return;
+    const row = wList.querySelector(`.w-row[data-idx="${writingIdx}"]`);
+    if (!row) return;
+    const ty = row.offsetTop, th = row.offsetHeight;
+    if (th <= 0) return;
+    if (snap || !glideState.ready || REDUCED) {
+      glideState.y = ty; glideState.h = th; glideState.ready = true;
+    } else {
+      glideState.y += (ty - glideState.y) * 0.22;
+      glideState.h += (th - glideState.h) * 0.22;
+      if (Math.abs(ty - glideState.y) < 0.25) glideState.y = ty;
+      if (Math.abs(th - glideState.h) < 0.25) glideState.h = th;
+    }
+    wGlide.style.transform = `translate3d(0, ${glideState.y.toFixed(2)}px, 0)`;
+    wGlide.style.height = glideState.h.toFixed(2) + 'px';
+  }
+  (function glideLoop() {
+    requestAnimationFrame(glideLoop);
+    if (document.hidden || curTab !== 'writings' || !app.classList.contains('in')) return;
+    syncWritingGlide(false);
+  })();
+
+  function focusWriting(i, withHoverSound = false) {
+    const next = ((i % WRITINGS.length) + WRITINGS.length) % WRITINGS.length;
+    const changed = next !== writingIdx;
+    writingIdx = next;
+    wList.querySelectorAll('.w-row').forEach((r, idx) => r.classList.toggle('is-focused', idx === next));
+    applyTheme();
+    if (changed && withHoverSound) SoundEngine.hover(next);
+    updateHash();
+  }
+
+  /* ---- Full-Screen Prestige Reading Monograph ---- */
+  function formatOrig(origStr) {
+    const m = origStr.match(RTL_RUN);
+    if (m) {
+      const rtl = m[1].trim();
+      const tr = origStr.replace(m[1], '').replace(/^\s*[—–-]\s*/, '').trim();
+      return `<div class="orig-wrap"><bdi dir="rtl" class="orig-rtl">${rtl}</bdi>${tr ? `<div class="orig-tr">${tr}</div>` : ''}</div>`;
+    }
+    return `<div class="orig-wrap"><div class="orig-ltr">${origStr}</div></div>`;
+  }
+
+  function renderMonograph() {
+    const list = curList(), idx = curIdx(), item = list[idx];
+    const nextIdx = (idx + 1) % list.length, nextItem = list[nextIdx];
+    const style = item.titleStyle || 'editorial';
+    const nextStyle = nextItem.titleStyle || 'editorial';
+    const nextFont = TITLE_FONT_MAP[nextStyle] || 'Georgia, serif';
+    const nextMedia = nextItem.scene || nextItem.media || nextItem.img;
+    const nextFocal = nextItem.fit === 'portrait-right' ? '50% 18%' : (nextItem.fit === 'cartoon-right' ? '50% 24%' : (nextItem.focal || '50% 40%'));
+
+    let heroBlock = '', bodyBlock = '', nextTitle = '';
+    if (curTab === 'quotes') {
+      const qt = item.tr, nqt = nextItem.tr;
+      nextTitle = nqt.p.join(' ');
+      heroBlock = `
+        <div class="mono-kicker"><span class="mono-kicker-dot"></span><span>${esc(item.kickerTr || item.dateTr)}</span></div>
+        <h1 class="p-title" data-style="${style}" style="cursor:default">${qt.p[0]} ${qt.p[1]} <em>${qt.p[2]}</em></h1>
+        <div class="mono-src">${esc(noOrphan(qt.src))} · ${esc(item.dateTr)}</div>
+        ${qt.visualNote ? `<p class="p-note">${esc(qt.visualNote)}</p>` : ''}`;
+      bodyBlock = `<div class="origin-list">${qt.steps.map(st => {
+        let html = `<div class="sec-k">${st.k}</div>`;
+        if (st.q) html += `<p class="sec-q">${st.q}</p>`;
+        if (st.b) html += `<p class="sec-b">${st.b}</p>`;
+        if (st.orig) html += formatOrig(st.orig);
+        if (st.linkUrl) html += `<a class="sec-link" href="${st.linkUrl}" target="_blank" rel="noopener">${st.linkLabel}</a>`;
+        return `<section class="origin-sec">${html}</section>`;
+      }).join('')}</div>`;
+    } else {
+      const wt = item.tr, nwt = nextItem.tr;
+      nextTitle = nwt.titleHtml.replace(/<[^>]+>/g, '');
+      heroBlock = `
+        <div class="mono-kicker"><span class="mono-kicker-dot"></span><span>${esc(wt.flair)} · ${esc(wt.date)}</span></div>
+        <h1 class="p-title" data-style="${style}" style="cursor:default">${wt.titleHtml}</h1>`;
+      bodyBlock = `<div class="essay-body">${wt.bodyHtml}</div>`;
+    }
+
+    monoContent.innerHTML = `
+      <header class="mono-hero">
+        <div class="mono-hero-media">${buildMediaMarkup(item.id === '1' ? { ...item, video: null } : item, false)}</div>
+        <div class="mono-hero-shade"></div>
+        <div class="mono-hero-inner">${heroBlock}</div>
+      </header>
+      <div class="mono-body-wrap">
+        ${bodyBlock}
+        <div class="up-next">
+          <div class="up-next-lbl">Sıradaki</div>
+          <button type="button" class="up-next-card" id="btn-up-next">
+            <img src="${nextMedia}" alt="" style="object-position:${nextFocal}" />
+            <div class="up-next-inner">
+              <div class="up-next-title" style="font-family:${nextFont}">${esc(nextTitle)}</div>
+            </div>
+          </button>
+        </div>
+      </div>`;
+
+    const mv = monoContent.querySelector('video');
+    if (mv) {
+      if (mv.readyState >= 2) mv.classList.add('is-ready');
+      else mv.addEventListener('canplay', () => mv.classList.add('is-ready'), { once: true });
+      mv.play().catch(() => {});
+    }
+    const upBtn = monoContent.querySelector('#btn-up-next');
+    if (upBtn) upBtn.addEventListener('click', () => {
+      if (curTab === 'quotes') focusQuote(nextIdx, true, false);
+      else focusWriting(nextIdx, true);
+      renderMonograph();
+    });
+
+    monoLayer.scrollTop = 0;
+    monoProgress.style.width = '0%';
+  }
+
+  monoLayer.addEventListener('scroll', () => {
+    const max = monoLayer.scrollHeight - monoLayer.clientHeight;
+    monoProgress.style.width = (max > 0 ? Math.min(100, (monoLayer.scrollTop / max) * 100) : 0).toFixed(1) + '%';
+  });
+
+  function updateHash() {
+    if (!app.classList.contains('in')) return;
+    try {
+      if (curTab === 'quotes') history.replaceState(null, '', '#yaprak-' + QUOTES[quoteIdx].id);
+      else history.replaceState(null, '', app.classList.contains('monograph-open') ? '#yazi-' + WRITINGS[writingIdx].id : '#yazilar');
+    } catch (e) {}
+  }
+
+  function focusQuote(i, sound = false, animate = true) {
+    const prev = quoteIdx;
+    quoteIdx = ((i % QUOTES.length) + QUOTES.length) % QUOTES.length;
+    if (sound && quoteIdx !== prev) SoundEngine.tick(quoteIdx);
+    applyTheme();
+    renderQuoteHero(animate && quoteIdx !== prev);
+    syncChapters();
+    updateHash();
+  }
+
+  function switchTab(tab, sound = true) {
+    if (tab !== 'quotes' && tab !== 'writings') return;
+    const changed = tab !== curTab;
+    curTab = tab;
+    app.classList.toggle('tab-quotes', tab === 'quotes');
+    app.classList.toggle('tab-writings', tab === 'writings');
+    tabQuotes.classList.toggle('is-active', tab === 'quotes');
+    tabQuotes.setAttribute('aria-selected', tab === 'quotes' ? 'true' : 'false');
+    tabWritings.classList.toggle('is-active', tab === 'writings');
+    tabWritings.setAttribute('aria-selected', tab === 'writings' ? 'true' : 'false');
+    syncTabPill();
+    if (changed && sound) SoundEngine.tab();
+    applyTheme();
+    if (tab === 'quotes') renderQuoteHero(changed);
+    else { renderWritingsList(); setTimeout(syncWritingGlide, 60); }
+    if (app.classList.contains('in')) {
+      SoundEngine.setScene(curTab === 'writings' ? 'writings' : 'in');
+      updateHash();
+    }
+  }
+
+  function openMonograph() {
+    if (!app.classList.contains('in')) return;
+    renderMonograph();
+    app.classList.add('monograph-open');
+    SoundEngine.open();
+    SoundEngine.setScene(curTab === 'writings' ? 'writings-read' : 'read');
+    updateHash();
+  }
+  function closeMonograph(sound = true) {
+    if (!app.classList.contains('monograph-open')) return;
+    app.classList.remove('monograph-open');
+    if (sound) SoundEngine.close();
+    SoundEngine.setScene(curTab === 'writings' ? 'writings' : 'in');
+    updateHash();
+  }
+
+  function parseTarget() {
+    const h = location.hash || '';
+    const ym = h.match(/^#yaprak-([\w-]+)$/);
+    if (ym) { const i = QUOTES.findIndex(q => q.id === ym[1]); if (i >= 0) return { tab: 'quotes', idx: i }; }
+    const wm = h.match(/^#(yazilar|yazi-([\w-]+))$/);
+    if (wm) { const i = wm[2] ? WRITINGS.findIndex(w => w.id === wm[2]) : 0; return { tab: 'writings', idx: Math.max(0, i), openMonograph: !!wm[2] }; }
+    return null;
+  }
+
+  const initialTarget = parseTarget();
+  const params = new URLSearchParams(location.search);
+  const directMode = params.get('direct') === '1';
+
+  function flashKeys(keyName) {
+    document.querySelectorAll(`.mac-key[data-key="${keyName}"]`).forEach(el => {
+      el.classList.add('is-lit');
+      setTimeout(() => el.classList.remove('is-lit'), 260);
+    });
+  }
+
+  function advanceFromIntro(keyName) {
+    if (gateTransitioning || !app.classList.contains('intro-open')) return;
+    gateTransitioning = true;
+    if (keyName) flashKeys(keyName);
+    const nextScene = (initialTarget && initialTarget.tab === 'writings') ? 'writings' : 'in';
+    SoundEngine.setScene(nextScene);
+    SoundEngine.start();
+    setTimeout(() => {
+      enterApp(initialTarget);
+      setTimeout(() => { gateTransitioning = false; }, 320);
+    }, 150);
+  }
+
+  function enterApp(target) {
+    app.classList.remove('intro-open', 'manifesto-open');
+    app.classList.add('in');
+    if (target) {
+      switchTab(target.tab, false);
+      if (target.tab === 'quotes') focusQuote(target.idx, false, false);
+      else focusWriting(target.idx, false);
+      if (target.openMonograph) openMonograph();
+    } else {
+      SoundEngine.setScene(curTab === 'writings' ? 'writings' : 'in');
+      updateHash();
+    }
+  }
+
+  /* ---- Events ---- */
+  tabQuotes.addEventListener('click', () => switchTab('quotes', true));
+  tabWritings.addEventListener('click', () => switchTab('writings', true));
+
+  btnOpen.addEventListener('click', openMonograph);
+  pTitle.addEventListener('click', openMonograph);
+  btnMonoClose.addEventListener('click', () => closeMonograph(true));
+
+  chapterRail.addEventListener('click', e => {
+    const s = e.target.closest('.ch-seg');
+    if (s) focusQuote(Number(s.dataset.idx), true, true);
+  });
+
+  /* Silky Yazılar mouse-hover, cursor specular spotlight & click */
+  wList.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' || app.classList.contains('monograph-open')) return;
+    const row = e.target.closest('.w-row');
+    if (!row) return;
+    const i = Number(row.dataset.idx);
+    if (i !== writingIdx) focusWriting(i, true);
+  });
+  wList.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const row = e.target.closest('.w-row');
+    if (!row) return;
+    const r = row.getBoundingClientRect();
+    row.style.setProperty('--cx', (e.clientX - r.left).toFixed(1) + 'px');
+    row.style.setProperty('--cy', (e.clientY - r.top).toFixed(1) + 'px');
+  });
+  wList.addEventListener('click', e => {
+    const row = e.target.closest('.w-row');
+    if (!row) return;
+    focusWriting(Number(row.dataset.idx), false);
+    openMonograph();
+  });
+
+  /* Smooth MacBook trackpad / scroll-wheel gliding */
+  window.addEventListener('wheel', e => {
+    if (!app.classList.contains('in') || app.classList.contains('monograph-open')) return;
+    const mag = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(mag) < 18) return;
+    const now = performance.now();
+    if (now - wheelLock < 420) return;
+    wheelLock = now;
+    if (curTab === 'quotes') focusQuote(quoteIdx + (mag > 0 ? 1 : -1), true, true);
+    else focusWriting(writingIdx + (mag > 0 ? 1 : -1), true);
+  }, { passive: true });
+
+  btnMute.addEventListener('click', () => {
+    const on = SoundEngine.toggleMute();
+    btnMute.classList.toggle('is-muted', !on);
+    btnMute.dataset.tip = on ? 'Ses' : 'Sessiz';
+    icoMute.innerHTML = on
+      ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>'
+      : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+  });
+
+  /* Clicking any floating glass arrow keycap enters cleanly; clicking text gently unlocks Amb Zone while reading */
+  $('#intro-kbd').addEventListener('click', e => {
+    const k = e.target.closest('.mac-key');
+    advanceFromIntro(k ? k.dataset.key : 'ArrowRight');
+  });
+
+  const unlockOnce = () => {
+    if (app.classList.contains('intro-open')) { SoundEngine.setScene('man'); SoundEngine.start(); }
+    else if (app.classList.contains('in')) SoundEngine.start();
+    window.removeEventListener('pointerdown', unlockOnce);
+    window.removeEventListener('keydown', unlockOnce);
+  };
+  window.addEventListener('pointerdown', unlockOnce, { passive: true });
+  window.addEventListener('keydown', unlockOnce, { passive: true });
+
+  const ARROWS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+  document.addEventListener('keydown', e => {
+    if (app.classList.contains('intro-open')) {
+      if (ARROWS.includes(e.key) || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        advanceFromIntro(ARROWS.includes(e.key) ? e.key : 'ArrowRight');
+      }
+      return;
+    }
+    if (!app.classList.contains('in')) return;
+
+    if (app.classList.contains('monograph-open')) {
+      if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); closeMonograph(true); }
+      return;
+    }
+
+    if (e.key === 'Tab') { e.preventDefault(); switchTab(curTab === 'quotes' ? 'writings' : 'quotes', true); return; }
+
+    if (curTab === 'quotes') {
+      if (e.key === 'ArrowRight') { e.preventDefault(); focusQuote(quoteIdx + 1, true, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); focusQuote(quoteIdx - 1, true, true); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMonograph(); }
+    } else {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); focusWriting(writingIdx + 1, true); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); focusWriting(writingIdx - 1, true); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMonograph(); }
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (!app.classList.contains('in')) return;
+    const t = parseTarget();
+    if (!t) return;
+    switchTab(t.tab, false);
+    if (t.tab === 'quotes') focusQuote(t.idx, false, true);
+    else focusWriting(t.idx, false);
+    if (t.openMonograph) openMonograph();
+    else closeMonograph(false);
+  });
+
+  /* ---- Boot ---- */
+  renderChapters();
+  renderQuoteHero(false);
+  renderWritingsList();
+  applyTheme();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncWritingGlide(true));
+
+  if (directMode) {
+    app.classList.add('instant');
+    if (params.get('view') === 'intro') app.classList.add('booted');
+    else {
+      app.classList.add('booted');
+      enterApp(initialTarget || {
+        tab: params.get('tab') === 'writings' ? 'writings' : 'quotes',
+        idx: Number(params.get('idx') || 0),
+        openMonograph: params.get('open') === '1'
+      });
+    }
+    requestAnimationFrame(() => syncWritingGlide(true));
+  } else {
+    requestAnimationFrame(() => requestAnimationFrame(() => app.classList.add('booted')));
+  }
+})();
+</script>
+</body>
+</html>
